@@ -33,7 +33,7 @@ body:
     id: owner_email
     attributes:
       label: "👤 Project Owner"
-      description: Admin email of the workspace owner to manage AD groups.
+      description: Admin email of the workspace owner to manage the Entra ID groups.
       placeholder: "admin.firstname.lastname@akerbp.com"
     validations:
       required: true

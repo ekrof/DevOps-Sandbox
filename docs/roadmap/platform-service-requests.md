@@ -89,7 +89,7 @@ See the [approval policy](../adrs/2026-10-02-online-endpoint-approval-and-privat
 
 #### Internal model catalog
 
-Request access through the catalog's AD groups:
+Request access through the catalog's Entra ID groups:
 `sg-dig-aml-datasciencews-<env>-sc-<tier>` (dev/prod; analyst/scientist/admin).
 
 - **User:** Admin account sign-in name, e.g. `admin.john.doe@akerbp.com`.
@@ -99,11 +99,11 @@ Request access through the catalog's AD groups:
 
 #### Your private workspace
 
-Existing AD group owners manage workspace access. Use this request to change
+Existing Entra ID group owners manage workspace access. Use this request to change
 group owners or resolve access issues they cannot handle.
 
 - **User:** Admin account sign-in name, e.g. `admin.john.doe@akerbp.com`.
-- **Group:** AD group name, if known.
+- **Group:** Entra ID group name, if known.
 - **Change:** What access or group ownership should change.
 - **Reason:** Why the change is needed.
 

@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Access is granted through `sg-dig-aml-datasciencews-<env>-sc-<tier>` AD groups.
+        Access is granted through `sg-dig-aml-datasciencews-<env>-sc-<tier>` Entra ID groups.
         Private workspace access? Use [Access Request](https://github.com/ekrof/DevOps-Sandbox/issues/new?template=06-access.yml).
 
   - type: dropdown
@@ -31,6 +31,10 @@ body:
     id: access
     attributes:
       label: "Access"
+      description: |
+        - **analyst** — run jobs and call endpoints; read internal data, write only to `public-*` containers.
+        - **scientist** — analyst plus compute operation, model registry, Key Vault secrets and full blob storage. Default for data scientists.
+        - **admin** — scientist plus Key Vault administration and file share access. For workspace maintainers.
       options: [analyst, scientist, admin]
     validations:
       required: true
