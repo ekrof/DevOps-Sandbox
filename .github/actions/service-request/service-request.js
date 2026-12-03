@@ -76,7 +76,7 @@ function validateFields(fields) {
     if (missing('Repository')) errors.push('**Repository** is required for GitHub Actions access.');
     if (fields['Change'] !== 'Remove' && missing('Pipeline needs')) errors.push('**Pipeline needs**: pick what the pipeline should do.');
   }
-  if (type.startsWith('Workload') && missing('Details')) errors.push('**Details** is required for workload access.');
+  if ((type.startsWith('Workload') || type.startsWith('AKS')) && missing('Details')) errors.push('**Details** is required for workload and AKS access.');
   return errors;
 }
 

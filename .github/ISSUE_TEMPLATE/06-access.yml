@@ -1,5 +1,5 @@
 name: "🔑 Access Request"
-description: "Azure access for GitHub Actions or a workload; workspace group owner changes"
+description: "Azure access for GitHub Actions, a workload or an AKS workload; workspace group owner changes"
 title: "Access: "
 labels: ["service-request", "request:access"]
 
@@ -22,6 +22,7 @@ body:
         - Workspace group owners (change or broken access)
         - GitHub Actions (repository → workspace)
         - Workload (job, endpoint or app identity)
+        - AKS workload (federated identity)
     validations:
       required: true
 
@@ -77,7 +78,7 @@ body:
     id: details
     attributes:
       label: "Details"
-      description: "Workload: which job/endpoint/app, identity if known, target resource and permissions. Group owners: what should change."
+      description: "Workload: which job/endpoint/app, identity if known, target resource and permissions. Group owners: what should change. AKS: namespace, service account, AKS cluster ID and its region, and the Azure roles or resources it needs."
 
   - type: textarea
     id: reason
