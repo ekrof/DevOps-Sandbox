@@ -58,7 +58,7 @@ jobs:
           if [ -n "${PROJECT_TOKEN:-}" ]; then
             GH_TOKEN="$PROJECT_TOKEN" gh api graphql --paginate -f query='
               query($endCursor:String){
-                organization(login:"AkerBP"){ projectV2(number:18){
+                organization(login:"example-org"){ projectV2(number:18){
                   items(first:100, after:$endCursor){
                     pageInfo{hasNextPage endCursor}
                     nodes{

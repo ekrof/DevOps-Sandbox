@@ -1,6 +1,6 @@
 name: Assign Azure RBAC Roles
 
-# DISPATCH-FORM PREVIEW of the new assign-azure-rbac.yaml in AkerBP/dig-ai-foundation (PR #2334).
+# DISPATCH-FORM PREVIEW of the new assign-azure-rbac.yaml in the upstream infrastructure repo (PR #2334).
 # The `on:` block below is a verbatim copy, so "Run workflow" shows the form as it will look once
 # that PR merges. This copy makes no Azure calls: it validates the inputs the same way and writes
 # what a real run would do to the job summary.

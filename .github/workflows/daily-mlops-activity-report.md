@@ -1,5 +1,5 @@
 ---
-description: Daily activity report for AkerBP/dig-mlops-workspaces, delivered as a pinned issue.
+description: Daily activity report for the upstream workspaces repo, delivered as a pinned issue.
 intent: Give the DIG MLOps team one artefact per morning that surfaces what needs attention (bugs, review queue) plus new issues and opened/merged PRs in the workspaces repository.
 
 on:
@@ -87,7 +87,7 @@ steps:
       if [ -n "${PROJECT_TOKEN:-}" ]; then
         GH_TOKEN="$PROJECT_TOKEN" gh api graphql --paginate -f query='
           query($endCursor:String){
-            organization(login:"AkerBP"){ projectV2(number:18){
+            organization(login:"example-org"){ projectV2(number:18){
               items(first:100, after:$endCursor){
                 pageInfo{hasNextPage endCursor}
                 nodes{
@@ -276,7 +276,7 @@ safe-outputs:
 
 ## Daily MLOps Activity Report
 
-You are the reporter for the AkerBP DIG MLOps team. Produce one concise,
+You are the reporter for the MLOps team. Produce one concise,
 friendly daily activity report for the repository this workflow runs in:
 **`${{ github.repository }}`**.
 

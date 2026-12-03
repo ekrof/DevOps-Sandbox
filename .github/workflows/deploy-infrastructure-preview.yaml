@@ -1,6 +1,6 @@
 name: Deploy Infrastructure (preview)
 
-# Mirrors cd-deploy-infra.yaml in AkerBP/dig-ai-foundation (PR #2406) against a test tenant.
+# Mirrors cd-deploy-infra.yaml in the upstream infrastructure repo (PR #2406) against a test tenant.
 # Infrastructure is promoted from master only:
 #   dev -> test, stest -> prod, sprod
 # Every stage deploys the same commit and starts only after the previous one succeeded.
