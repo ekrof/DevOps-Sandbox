@@ -1,5 +1,5 @@
 name: "🔑 Access Request"
-description: "Workspace access, Azure access for GitHub Actions, or Azure access for a workload"
+description: "Azure access for GitHub Actions or a workload; workspace group owner changes"
 title: "Access: "
 labels: ["service-request", "request:access"]
 
@@ -7,6 +7,10 @@ body:
   - type: markdown
     attributes:
       value: |
+        **Need access to a workspace yourself?** Ask the workspace's group owner to add you to its
+        `sg-…-admin/scientist/analyst` group, or request the company access package. Use this form
+        only when the group owners need to change or access is broken.
+
         Fill in the fields for your access type; leave the others empty.
         Catalog access? Use [Catalog: Access](https://github.com/ekrof/DevOps-Sandbox/issues/new?template=10-catalog-access.yml).
 
@@ -15,7 +19,7 @@ body:
     attributes:
       label: "Access type"
       options:
-        - Workspace access or group owners
+        - Workspace group owners (change or broken access)
         - GitHub Actions (repository → workspace)
         - Workload (job, endpoint or app identity)
     validations:
@@ -49,7 +53,7 @@ body:
     id: user
     attributes:
       label: "User"
-      description: "Workspace access: admin account."
+      description: "Group owner change: admin account to add or remove."
       placeholder: "admin.john.doe@akerbp.com"
 
   - type: input
@@ -59,24 +63,21 @@ body:
       description: "GitHub Actions: repository that needs access."
       placeholder: "AkerBP/my-ml-project"
 
-  - type: checkboxes
-    id: roles
+  - type: dropdown
+    id: pipeline_needs
     attributes:
-      label: "Roles"
-      description: "GitHub Actions: what the repository needs."
+      label: "Pipeline needs"
+      description: "GitHub Actions: what the pipeline should do. MLOps picks the Azure roles."
       options:
-        - label: "AzureML Data Scientist"
-        - label: "AzureML Compute Operator"
-        - label: "AcrPush"
-        - label: "Key Vault Secrets Officer"
-        - label: "Reader"
-        - label: "Storage Blob Data Contributor"
+        - Submit training or evaluation jobs
+        - Invoke endpoints only
+        - Deploy endpoints from CI/CD
 
   - type: textarea
     id: details
     attributes:
       label: "Details"
-      description: "Workload: which job/endpoint/app, identity if known, target resource and permissions. Workspace access: group or ownership change."
+      description: "Workload: which job/endpoint/app, identity if known, target resource and permissions. Group owners: what should change."
 
   - type: textarea
     id: reason

@@ -72,10 +72,9 @@ function validateFields(fields) {
   // Access Request form: one form, fields required per access type.
   const type = fields['Access type'] || '';
   const missing = (f) => !fields[f];
-  if (type.startsWith('Workspace access') && missing('User')) errors.push('**User** is required for workspace access.');
   if (type.startsWith('GitHub Actions')) {
     if (missing('Repository')) errors.push('**Repository** is required for GitHub Actions access.');
-    if (fields['Change'] !== 'Remove' && !checkedOptions(fields['Roles']).length) errors.push('**Roles**: tick at least one for GitHub Actions access.');
+    if (fields['Change'] !== 'Remove' && missing('Pipeline needs')) errors.push('**Pipeline needs**: pick what the pipeline should do.');
   }
   if (type.startsWith('Workload') && missing('Details')) errors.push('**Details** is required for workload access.');
   return errors;
@@ -102,15 +101,6 @@ async function validateRemote(reader, fields) {
     errors.push(`**Workspace** ${code(ws)} does not exist in [dig-mlops-workspaces/workspaces](https://github.com/AkerBP/dig-mlops-workspaces/tree/main/workspaces).`);
   }
   return errors;
-}
-
-// Checkbox fields render as "- [X] option" lines.
-function checkedOptions(value) {
-  return (value || '')
-    .split('\n')
-    .map((l) => l.match(/^- \[[xX]\] (.+)$/))
-    .filter(Boolean)
-    .map((m) => m[1].trim());
 }
 
 const MARKER = '<!-- mlops-service-request-triage -->';

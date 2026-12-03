@@ -1,23 +1,14 @@
 name: "🔐 Catalog: Access"
 description: "Analyst, scientist or admin access to the internal model catalog"
 title: "Catalog access: "
-labels: ["service-request", "request:catalog-access"]
+labels: ["service-request", "request:catalog-access", "scope:catalog"]
 
 body:
   - type: markdown
     attributes:
       value: |
         Access is granted through `sg-dig-aml-datasciencews-<env>-sc-<tier>` AD groups.
-        Private workspace access? Use [Workspace Access](https://github.com/ekrof/DevOps-Sandbox/issues/new?template=06-access.yml).
-
-  - type: dropdown
-    id: workspace
-    attributes:
-      label: "Workspace"
-      options: [dig-aml-datasciencews-sc]
-      default: 0
-    validations:
-      required: true
+        Private workspace access? Use [Access Request](https://github.com/ekrof/DevOps-Sandbox/issues/new?template=06-access.yml).
 
   - type: dropdown
     id: environment

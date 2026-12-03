@@ -21,14 +21,6 @@ body:
     validations:
       required: true
 
-  - type: dropdown
-    id: region
-    attributes:
-      label: "Region"
-      options: [swedencentral, westeurope, other]
-    validations:
-      required: true
-
   - type: textarea
     id: change
     attributes:

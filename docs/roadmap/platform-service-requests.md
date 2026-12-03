@@ -7,12 +7,12 @@ All request forms live there; other MLOps repositories only link to it.
 | Need | Form |
 | --- | --- |
 | New workspace | [Workspace Request](https://github.com/AkerBP/dig-mlops-workspaces/issues/new?template=05-workspace-request.yml) |
-| Workspace access, GitHub Actions access or workload access | [Access Request](https://github.com/AkerBP/dig-mlops-workspaces/issues/new?template=06-access.yml) |
+| GitHub Actions or workload access; workspace group owner changes | [Access Request](https://github.com/AkerBP/dig-mlops-workspaces/issues/new?template=06-access.yml) |
 | Compute, quota or network change | [Compute / Quota / Network](https://github.com/AkerBP/dig-mlops-workspaces/issues/new?template=07-compute-quota-network.yml) |
 | Online endpoints in your workspace, questions, anything else | [Other Request](https://github.com/AkerBP/dig-mlops-workspaces/issues/new?template=08-other-request.yml) |
 | Add a model to the internal catalog | [Catalog: Add a Model](https://github.com/AkerBP/dig-mlops-workspaces/issues/new?template=09-add-model.yml) |
 | Internal catalog access | [Catalog: Access](https://github.com/AkerBP/dig-mlops-workspaces/issues/new?template=10-catalog-access.yml) |
-| Online endpoint for a catalog model | [Catalog: Online Endpoint](https://github.com/AkerBP/dig-mlops-workspaces/issues/new?template=11-catalog-endpoint.yml) |
+| Online endpoint for a catalog model | [Other Request](https://github.com/AkerBP/dig-mlops-workspaces/issues/new?template=08-other-request.yml) |
 
 ## Handling
 
@@ -20,6 +20,7 @@ All request forms live there; other MLOps repositories only link to it.
 | --- | --- | --- |
 | Open | Form adds `service-request`, `request:<type>` and project 18 (may be skipped for requesters without project access). Triage adds `env:*` and `scope:catalog\|private` and posts an acknowledgement. | Bot |
 | Validate | Checks admin account and repository format, that the workspace exists, and the fields each Access type needs. Problems → `needs-info` and a comment; editing the issue re-runs the check. | Bot |
+| Workspace access | Not a request: group owners add members to the workspace's `sg-…` groups, or the user requests the company access package ([role bundles](../infrastructure/azure-ml-rbac-role-bundles.md)). | Group owner |
 | Handle | Do the work. Catalog work happens in dig-mlops-internal-models; its PR closes the request with `Closes AkerBP/dig-mlops-workspaces#<n>`. | Maintainer |
 | No reply | `needs-info` service requests are marked `stale` after 7 days and closed after 14. | Bot |
 | Reporting | The daily MLOps report lists open service requests and their age. | Bot |

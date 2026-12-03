@@ -1,5 +1,5 @@
 name: "💬 Other Request or Question"
-description: "Online endpoints in your workspace, questions, or anything no other form covers"
+description: "Online endpoints (your workspace or a catalog model), questions, anything else"
 title: "Request: "
 labels: ["service-request", "request:other"]
 

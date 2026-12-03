@@ -1,7 +1,7 @@
 name: "📦 Catalog: Add a Model or Version"
 description: "Add a pretrained model or a new version to the internal model catalog"
 title: "Add model: "
-labels: ["service-request", "request:add-model"]
+labels: ["service-request", "request:add-model", "scope:catalog"]
 
 body:
   - type: markdown
@@ -9,24 +9,6 @@ body:
       value: |
         Applies only to the internal catalog (`mlw-datasciencews-dev`). Non-confidential data only.
         See [platform service requests](https://github.com/AkerBP/dig-mlops-workspaces/blob/main/docs/roadmap/platform-service-requests.md#add-a-model-or-version).
-
-  - type: dropdown
-    id: workspace
-    attributes:
-      label: "Workspace"
-      options: [dig-aml-datasciencews-sc]
-      default: 0
-    validations:
-      required: true
-
-  - type: dropdown
-    id: environment
-    attributes:
-      label: "Environment"
-      options: [dev]
-      default: 0
-    validations:
-      required: true
 
   - type: input
     id: model
