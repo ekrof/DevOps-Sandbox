@@ -1,7 +1,13 @@
 name: "🤖 Workspace Request"
 description: "🔧 Request a new Azure ML workspace — automated provisioning"
 title: "Workspace: "
-labels: ["service-request", "request:workspace", "workspace-request", "infrastructure"]
+labels:
+  [
+    "service-request",
+    "request:workspace",
+    "workspace-request",
+    "infrastructure",
+  ]
 
 body:
   # ── Project Information ──────────────────────────────────────────────
